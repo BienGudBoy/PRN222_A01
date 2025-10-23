@@ -22,7 +22,7 @@ namespace NguyenVanBien_SE18C.NET_A01.Models
         public short? ParentCategoryID { get; set; }
 
         [Display(Name = "Active Status")]
-        public bool? IsActive { get; set; }
+        public bool IsActive { get; set; } = true;
 
         // Navigation properties
         [ForeignKey("ParentCategoryID")]
