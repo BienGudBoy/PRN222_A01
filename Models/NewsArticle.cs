@@ -35,7 +35,7 @@ namespace NguyenVanBien_SE18C.NET_A01.Models
         [Display(Name = "Category")]
         public short? CategoryID { get; set; }
 
-        [Display(Name = "Status")]
+        [Display(Name = "Active")]
         public bool NewsStatus { get; set; } = true;
 
         [Display(Name = "Created By")]
