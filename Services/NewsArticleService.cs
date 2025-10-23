@@ -102,6 +102,9 @@ namespace NguyenVanBien_SE18C.NET_A01.Services
             var article = _articleRepository.GetById(id);
             if (article != null)
             {
+                _newsTagRepository.DeleteByNewsArticleId(id);
+                _newsTagRepository.Save();
+
                 _articleRepository.Delete(article);
                 _articleRepository.Save();
             }
