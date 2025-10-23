@@ -1,0 +1,58 @@
+@model NguyenVanBien_SE18C.NET_A01.Models.SystemAccount
+
+<div class="modal-header">
+    <h5 class="modal-title">Edit Profile</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+
+<form id="profileForm" method="post" asp-action="EditProfile">
+    <div class="modal-body">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        
+        <input type="hidden" asp-for="AccountID" />
+        <input type="hidden" asp-for="AccountRole" />
+        
+        <div class="mb-3">
+            <label asp-for="AccountID" class="form-label"></label>
+            <input asp-for="AccountID" class="form-control" readonly disabled />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AccountName" class="form-label"></label>
+            <input asp-for="AccountName" class="form-control" />
+            <span asp-validation-for="AccountName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AccountEmail" class="form-label"></label>
+            <input asp-for="AccountEmail" class="form-control" type="email" />
+            <span asp-validation-for="AccountEmail" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="NewPassword" class="form-label">New Password</label>
+            <input id="NewPassword" name="AccountPassword" class="form-control" type="password" value="" />
+            <small class="form-text text-muted">Leave blank to keep current password</small>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AccountRole" class="form-label"></label>
+            <input value="@(Model.AccountRole == 1 ? "Staff" : Model.AccountRole == 2 ? "Lecturer" : "Unknown")" class="form-control" readonly disabled />
+            <small class="form-text text-muted">Role cannot be changed</small>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+    </div>
+</form>
+
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script>
+    // there could have been way, way better solutions for this.
+    $(document).ready(function() {
+        $('#NewPassword').rules('remove', 'required');
+    });
+</script>
